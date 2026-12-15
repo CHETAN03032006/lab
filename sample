@@ -1,0 +1,51 @@
+#include<stdio.h>
+
+
+int n,adj[100][100],vis[100];
+
+void dfs(int s){
+    vis[s]=1;
+    printf("%d",s);
+    for(int i=0;i<n;i++){
+        if(adj[s][i]&&!vis[i]){
+            dfs(i);
+        }
+    }
+}
+
+void bfs(int s){
+    int q[100],f=0,r=0;
+    vis[s]=1;
+    printf("%d",s);
+    q[r++]=s;
+    while(f<r){
+        int u=q[f++];
+    for(int i=0;i<n;i++){
+        if(adj[u][i]&&!vis[i]){
+            vis[i]=1;
+            printf("%d",i);
+            q[r++]=i;
+        }
+    }
+}
+}
+
+int main(){
+    int s;
+    char m[5];
+
+    printf("enter no of vertex");
+    scanf("%d",&n);
+    for(int i=0;i<n;i++){
+        for(int j=0;j<n;j++){
+            scanf("%d",&adj[i][j]);
+
+}
+    }
+    printf("Enter mode (DFS/BFS) and start vertex: ");
+    scanf("%s  %d",m,&s);
+
+    if(m[0]=='D') dfs(s);
+    else bfs(s);
+    return 0;
+}
