@@ -1,0 +1,43 @@
+#include <stdio.h>
+
+int main() {
+    int m, s, n, p[10], b, f = 0, e, i;
+
+    printf("Enter the total memory available -- ");
+    scanf("%d", &m);
+
+    printf("Enter the block size -- ");
+    scanf("%d", &s);
+
+    printf("Enter the number of processes -- ");
+    scanf("%d", &n);
+
+    for (i = 0; i < n; i++) {
+        printf("Enter memory required for process %d -- ", i + 1);
+        scanf("%d", &p[i]);
+    }
+
+    b = m / s;
+    e = m - (b * s);
+
+    printf("\nNo. of blocks available in memory -- %d\n", b);
+    printf("\nProcess\tMemory Required\tAllocated\tInternal Fragmentation\n");
+
+    for (i = 0; i < n && b > 0; i++) {
+        if (p[i] <= s) {
+            printf("P%d\t%d\t\tYes\t\t%d\n", i + 1, p[i], s - p[i]);
+            f += s - p[i];
+            b--;
+        } else {
+            printf("P%d\t%d\t\tNo\t\t--\n", i + 1, p[i]);
+        }
+    }
+
+    if (i < n)
+        printf("\nMemory is Full, Remaining Processes cannot be accommodated\n");
+
+    printf("\nTotal Internal Fragmentation = %d Bytes\n", f);
+    printf("Total External Fragmentation = %d Bytes\n", e);
+
+    return 0;
+}
