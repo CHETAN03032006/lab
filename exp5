@@ -6,35 +6,51 @@ int main() {
     int max[5][3]   = {{7,5,3}, {3,2,2}, {9,0,2}, {2,2,2}, {4,3,3}};
     int avail[3]    = {3,3,2}, f[5] = {0}, ans[5], need[5][3];
 
-    for (i = 0; i < n; i++)
-        for (j = 0; j < m; j++)
+    for (i = 0; i < n; i++) {
+        for (j = 0; j < m; j++) {
             need[i][j] = max[i][j] - alloc[i][j];
+        }
+    }
 
-    for (k = 0; k < n; k++)
-        for (i = 0; i < n; i++)
+    for (k = 0; k < n; k++) {
+        for (i = 0; i < n; i++) {
             if (f[i] == 0) {
-                for (j = 0; j < m; j++)
-                    if (need[i][j] > avail[j]) break;
+                for (j = 0; j < m; j++) {
+                    if (need[i][j] > avail[j]) {
+                        break;
+                    }
+                }
 
                 if (j == m) {
                     ans[ind++] = i;
-                    for (j = 0; j < m; j++) avail[j] += alloc[i][j];
+                    for (j = 0; j < m; j++) {
+                        avail[j] += alloc[i][j];
+                    }
                     f[i] = 1;
                 }
             }
+        }
+    }
 
     int flag = 1;
-    for (i = 0; i < n; i++)
+    for (i = 0; i < n; i++) {
         if (f[i] == 0) {
             flag = 0;
-            printf("The following system not safe");
+            printf("The following system is not safe\n");
             break;
         }
+    }
 
     if (flag == 1) {
-        printf("Following safe sequence\n");
-        for (i = 0; i < n; i++)
-            printf("P%d -> ", ans[i]);
+        printf("Following safe sequence:\n");
+        for (i = 0; i < n; i++) {
+            if (i < n - 1) {
+                printf("P%d -> ", ans[i]);
+            } else {
+                printf("P%d\n", ans[i]);
+            }
+        }
     }
+
     return 0;
 }
